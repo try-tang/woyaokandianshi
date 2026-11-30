@@ -1,0 +1,408 @@
+/* =============================================================================
+   君砚影视 · 界面 v2（腾讯视频风格）
+   -----------------------------------------------------------------------------
+   本文件按目标站 carefreestars.dynv6.net 的设计系统重写：
+     - 纯黑底（#08080a）+ 内容层浅灰，只有「在看 / 可点」的地方才出现品牌蓝
+     - 顶部悬浮栏：滚动前透明压在 banner 上，滚动后变实心 + 毛玻璃（见 styles/target-ui.css）
+     - 首页：大 banner 轮播 → 横滑海报墙（2:3 竖版，评分角标金色）
+     - 手机底部标签栏；≥900px 换成顶部横向导航
+   组件级类名（.topbar/.hero/.pcard/.tabbar/...）全部集中在
+   src/styles/target-ui.css，本文件只做基础层与骨架/动效定义。
+   ========================================================================== */
+
+@import 'tailwindcss';
+@import '../styles/target-ui.css';
+@import '../styles/artplayer-hints.css';
+@import '../styles/artplayer-controls.css';
+@import '../styles/artplayer-mobile.css';
+@import '../styles/artplayer-liquid-glass.css';
+@import '../styles/artplayer-range-slider.css';
+@import '../styles/artplayer-fullscreen-title.css';
+
+/* Tailwind 4 Dark Mode Configuration */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --shimmer-position {
+  syntax: '<percentage>';
+  initial-value: -200%;
+  inherits: false;
+}
+
+/* Tailwind 4 Theme Configuration —— 全部对齐目标站色板 */
+@theme {
+  /* Font Family：目标站是中文优先的系统字体栈，不是 Inter */
+  --font-primary:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', system-ui, sans-serif;
+
+  /* Brand Blue：腾讯视频那种蓝 */
+  --color-primary-50: #e6f7ff;
+  --color-primary-100: #bae9ff;
+  --color-primary-200: #85d8ff;
+  --color-primary-300: #4dc8ff;
+  --color-primary-400: #29c8ff;
+  --color-primary-500: #00a6ff;
+  --color-primary-600: #0088e0;
+  --color-primary-700: #0060ff;
+  --color-primary-800: #0049c4;
+  --color-primary-900: #003a9e;
+  --color-dark: #08080a;
+
+  /* 中性色：目标站的三级文字 / 三层表面 */
+  --color-gray-50: #f5f5f7;
+  --color-gray-100: #e8e8ee;
+  --color-gray-200: #d2d2da;
+  --color-gray-300: #a9a9b4;
+  --color-gray-400: rgba(255, 255, 255, 0.4);
+  --color-gray-500: rgba(255, 255, 255, 0.5);
+  --color-gray-600: rgba(255, 255, 255, 0.66);
+  --color-gray-700: #262630;
+  --color-gray-800: #1e1e26;
+  --color-gray-900: #16161c;
+  --color-gray-950: #0e0e12;
+
+  /* 语义色 */
+  --color-surface: #16161c;
+  --color-surface-2: #1e1e26;
+  --color-brand: #00a6ff;
+  --color-gold: #ffc44d;
+  --color-hot: #ff5a5f;
+
+  --radius-card: 8px;
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 目标站只有一套深色皮肤：亮色主题整体收敛到黑底，避免白闪光 */
+html,
+html:not(.dark) {
+  color-scheme: dark;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #08080a;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', system-ui, sans-serif;
+}
+
+html:not(.dark) body {
+  background: #08080a;
+}
+
+/* 自定义滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* 视频卡片悬停效果 */
+.video-card-hover {
+  transition: transform 0.3s ease;
+}
+
+.video-card-hover:hover {
+  transform: scale(1.05);
+}
+
+/* 渐变遮罩 */
+.gradient-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* 隐藏移动端（<768px）垂直滚动条 */
+@media (max-width: 767px) {
+  html,
+  body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 隐藏所有滚动条（兼容 WebKit、Firefox、IE/Edge）- 排除ArtPlayer */
+*:not(.artplayer):not(.artplayer *) {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*:not(.artplayer):not(.artplayer *)::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   View Transitions API 动画
+   ============================================ */
+@keyframes slide-from-top {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes slide-from-bottom {
+  from {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+html.dark::view-transition-new(root) {
+  animation-name: slide-from-top;
+}
+
+html:not(.dark)::view-transition-new(root) {
+  animation-name: slide-from-bottom;
+}
+
+/* 强制播放器内部的 video 元素高度为 100%，并保持内容完整显示 */
+div[data-media-provider] video {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* VideoCard 光泽扫过动画 - 使用 @property 优化 */
+@keyframes card-shimmer {
+  to {
+    --shimmer-position: 200%;
+  }
+}
+
+/* Netflix风格进度条闪烁动画 */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* 平滑动画效果 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+/* 状态过渡动画 */
+.smooth-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* 移动端隐藏弹幕配置按钮 - 使用设置面板简化配置 */
+@media (max-width: 1080px), (hover: none) {
+  .artplayer-plugin-danmuku .apd-config {
+    display: none !important;
+  }
+}
+
+/* 修复桌面端弹幕配置弹窗hover不稳定问题 */
+@media (min-width: 1081px) and (hover: hover) {
+  .artplayer-plugin-danmuku .apd-config {
+    position: relative;
+    padding: 3px;
+  }
+
+  .artplayer-plugin-danmuku .apd-config:hover .apd-config-panel,
+  .artplayer-plugin-danmuku .apd-config .apd-config-panel:hover {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+    transition: opacity 0.15s ease 0.1s !important;
+  }
+
+  .artplayer-plugin-danmuku .apd-config-panel {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 0.15s ease 0.3s,
+      visibility 0s ease 0.45s;
+  }
+
+  .artplayer-plugin-danmuku .apd-config-panel * {
+    pointer-events: auto;
+  }
+
+  /* 防止进度条拖拽时弹窗干扰 */
+  .artplayer[data-dragging='true'] .artplayer-plugin-danmuku .apd-config-panel {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    transition: none !important;
+  }
+}
+
+/* 目标站没有亮色皮肤：下面的旧亮色覆盖块整体停用，
+   避免残留的 html:not(.dark) 规则把深色页面刷白。 */
+
+/* ============================================
+   Backdrop Filter Fallback for Old Browsers
+   修复旧版手机系统（Android <5.0, iOS <9.3）不支持backdrop-filter的问题
+   目标站是深色玻璃拟态，兜底用不透明的深色。
+   ============================================ */
+@supports not (backdrop-filter: blur(1px)) {
+  .backdrop-blur,
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl,
+  .backdrop-blur-3xl {
+    background-color: rgba(9, 9, 12, 0.95) !important;
+  }
+}
+
+/* ============================================
+   Translation Warning Toast Animation
+   ============================================ */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out forwards;
+}
+
+/* ============================================
+   Inline form message animation (no translateX,
+   safe for elements in normal document flow)
+   ============================================ */
+@keyframes shake-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-shake-in {
+  animation: shake-in 0.35s ease-out forwards;
+}
