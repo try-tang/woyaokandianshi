@@ -6431,6 +6431,8 @@ function PlayPageClient() {
         />
 
         </div>
+          </JwPlayPageShell>
+        </div>
       {/* 返回顶部悬浮按钮 - 使用独立组件优化性能 */}
       <BackToTopButton show={showBackToTop} onClick={scrollToTop} />
 
