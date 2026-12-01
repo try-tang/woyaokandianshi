@@ -563,7 +563,6 @@ export default function WatchRoomPage() {
             {createLoading ? '创建中...' : '创建房间'}
             </button>
             </form>
-                </form>
                 )}
           </div>
 

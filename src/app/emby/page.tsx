@@ -336,6 +336,7 @@ export default function PrivateLibraryPage() {
             <span className="relative z-10">{isRefreshing ? '刷新中...' : '刷新'}</span>
           </button>
         </div>
+        <div className="space-y-0">
         {embySourceOptions.length > 1 && (
           <div className="mb-4">
             <label className="block text-sm font-medium text-[var(--txt-2)] mb-2">选择 Emby 源</label>
@@ -481,6 +482,7 @@ export default function PrivateLibraryPage() {
               </label>
             </div>
           </div>
+        </div>
         </div>
 
         {/* 错误提示 */}

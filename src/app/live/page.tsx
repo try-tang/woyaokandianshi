@@ -3059,8 +3059,6 @@ function LivePageClient() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
         {/* 当前频道信息 */}
         {currentChannel && (
@@ -3157,6 +3155,7 @@ function LivePageClient() {
             />
           </div>
         )}
+          </div>
       </div>
 
       {/* 分类选择器模态弹窗 - 自适应桌面/移动端 */}

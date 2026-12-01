@@ -1416,6 +1416,7 @@ const PlayStatsPage: React.FC = () => {
 
                   {/* 桌面端网格布局 */}
                   <div className="hidden sm:block">
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4 pt-4 pb-6">
                       {watchingUpdates.updatedSeries
                         .filter(series => series.hasContinueWatching && !series.hasNewEpisode)
                         .map((series, index) => (
@@ -1442,6 +1443,7 @@ const PlayStatsPage: React.FC = () => {
                             </div>
                           </div>
                         ))}
+                    </div>
                     </div>
                   </div>
                 </div>
