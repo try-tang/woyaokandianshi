@@ -1265,7 +1265,8 @@ export default function SourceBrowserPage() {
                               </div>
                             )}
                           </div>
-                        </div>
+                        )}
+                      </div>
                   </div>
                 )}
               </div>

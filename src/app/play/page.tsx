@@ -6857,6 +6857,9 @@ function PlayPageClient() {
                   </svg>
                 </button>
               )}
+            </div>
+          </div>
+        </div>
       )}
       {/* 下载选集面板 */}
       <DownloadEpisodeSelector
