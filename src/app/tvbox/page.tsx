@@ -555,7 +555,7 @@ export default function TVBoxConfigPage() {
             <select
               value={format}
               onChange={(e) => setFormat(e.target.value as 'json' | 'base64')}
-              className="w-full p-3 focus:outline-none" style={{background:'var(--surface-2)',border:'1px solid var(--line)',borderRadius:'var(--r-m)',color:'var(--txt)'}}
+              className="w-full p-3 focus:outline-none" style={{background:'var(--surface-2)',border:'1px solid var(--line)',borderRadius:'var(--r-m)',color:'var(--txt)'}}>
               <option value="json">JSON 格式（推荐）</option>
               <option value="base64">Base64 格式</option>
             </select>

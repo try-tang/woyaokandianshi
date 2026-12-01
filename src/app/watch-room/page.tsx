@@ -361,7 +361,6 @@ export default function WatchRoomPage() {
                   }}
                   />
                 </div>
-              </div>
               )}
 
               {/* 正在观看的直播 */}

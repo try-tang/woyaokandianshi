@@ -644,6 +644,7 @@ export default function SourceBrowserPage() {
               <div className='results-empty'>暂无可用来源</div>
             ) : (
               <div className='flex flex-wrap gap-2.5'>
+                {sources.map((s, index) => (
                   <button
                     key={s.key}
                     onClick={() => {

@@ -7,13 +7,13 @@
 
 ---
 
-# LunaTV Enhanced Edition
+# WoyaoKanDianshi · JunYan UI Edition
 
 <div align="center">
-  <img src="public/logo.png" alt="LunaTV Logo" width="120">
+  <img src="public/logo.png" alt="WoyaoKanDianshi Logo" width="120">
 </div>
 
-> 🎬 **LunaTV Enhanced Edition** is a comprehensive video streaming platform based on MoonTV with extensive enhancements. Features include **YouTube Integration**, **Cloud Drive Search**, **AI Recommendations**, **Short Drama**, **IPTV Live TV**, **Bangumi Anime**, **Watch Statistics**, **Danmaku System**, and 60+ major feature additions for the ultimate viewing experience.
+> 🎬 **WoyaoKanDianshi** ("I want to watch TV") is a video aggregation and playback platform rebuilt on top of **LunaTV Enhanced Edition**. The entire interface follows the visual language of **JunYan Movie (carefreestars.dynv6.net)**: a pure black page with light-grey content layers, brand blue used only for "now playing / clickable" elements, a full-width hero carousel above horizontally scrolling 2:3 portrait poster rows, a bottom tab bar on phones and a horizontal top nav on desktop. All upstream capabilities — sources, live TV, danmaku, netdisk, player, admin tools — are preserved.
 
 <div align="center">
 
@@ -23,7 +23,7 @@
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.1.18-38bdf8?logo=tailwindcss)
 ![ArtPlayer](https://img.shields.io/badge/ArtPlayer-5.4.0-ff6b6b)
 ![HLS.js](https://img.shields.io/badge/HLS.js-1.7.3-ec407a)
-![License](https://img.shields.io/badge/License-MIT-green)
+![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green)
 ![Docker Ready](https://img.shields.io/badge/Docker-ready-blue?logo=docker)
 ![Version](https://img.shields.io/badge/Version-6.6.5-orange)
 
@@ -33,233 +33,221 @@
 
 ## 📢 About
 
-This project is a deep fork of **MoonTV**, starting from **v4.3.1** and continuously iterated to the current **v6.6.5**, with 60+ major feature modules and 400+ detail optimizations. See [CHANGELOG](CHANGELOG) for all new features.
+This project is an interface-focused derivative of **LunaTV Enhanced Edition**, tracking upstream version **v6.6.5**. The difference is limited to the **visual and interaction layer**; business logic, APIs and persistence are untouched, so upstream deployment instructions, environment variables and feature flags apply unchanged.
+
+No new runtime dependency is introduced: every design token lives in a single stylesheet, `src/styles/target-ui.css`. Pages and components are re-shelled, not re-wired.
 
 ## ⚠️ Disclaimer
 
-This project is for educational purposes only. Do not use for commercial purposes. All video content comes from third-party platforms. This project does not store any video files. Users are solely responsible for any legal consequences arising from the use of this project.
+This project is for learning and research only, not for commercial use. All video content comes from third-party platforms; this project stores no video files. Users bear full responsibility for any legal consequences of using it.
 
-## 💡 Key Enhancements
+## 💡 What was rebuilt
 
-### 🎥 Content Ecosystem
+### 🎨 Design tokens
 
-- **Multi-User Watch Room**: Synchronized playback, screen sharing, real-time chat, voice calls, WebRTC streaming, adjustable quality presets → [Documentation](docs/deployment/WATCH_ROOM_DEPLOYMENT.md)
-- **Emby Private Library**: Complete Emby media server integration with passwordless login, auth mode switcher, and multi-audio track playback → [Documentation](docs/integration/EMBY_GUIDE.md)
-- **YouTube Integration**: Full YouTube search, playback, live streaming, popular videos with region selector
-- **Bilibili Integration**: Bilibili search and playback with UP主 videos, popular videos, QR code login, cookie management
-- **Cloud Drive Search**: Advanced filtering and cache management, PanSou authentication support
-- **ACG Torrent Search**: Mikan Project dual-source system + Nyaa search with download export
-- **IPTV Live TV**: m3u/m3u8 subscription, FLV streaming, EPG guide, M3U import/export
-- **Bangumi Anime**: Intelligent anime detection and API integration
-- **Traditional Chinese Search**: Smart conversion and multi-strategy search
-- **Search List View**: Grid/list dual view mode with image preview and quick play button
-- **Douban Quick Info Panel**: Mobile ActionSheet with Douban details via quick-info and suggest API
+- **Colour**: `--bg #08080a` page, `--surface #16161c` content layer, `--brand #00a6ff` accent, `--gold #ffc44d` rating badge, `--hot #ff5a5f` hot badge; three text levels `--txt / --txt-2 / --txt-3`
+- **Shape**: `--r-s 6px` / `--r-m 10px` / `--r-l 16px`, minimum 40px hit area
+- **Layout**: `--maxw 1240px`, top bar `--top-h 54px`, bottom tab bar `--tab-h 56px`
+- **Implementation**: one `target-ui.css` (2843 lines / 435 rules) scoped by `.jw-root` in `layout.tsx`; the Tailwind config is untouched
 
-### 🎬 Player Enhancements
+### 🧭 Shell and navigation
 
-- **TMDB Hero Banner**: Play page uses TMDB backdrop as main visual with logo, poster, rating, overview, and multi-season badge
-- **Episode Selector Enhancement**: Manual speed test feature with real-time source status badges (Available/Unavailable/Testing)
-- **Control Bar Opacity Control**: Customizable control bar obstruction (10-80%), real-time transparency and blur adjustment for better subtitle visibility
-- **Seek Buttons**: Customizable seek forward/backward buttons with Netflix-style design and responsive layout
-- **Ultrawide Monitor Support**: Video display mode control for ultrawide monitors
-- **Skip Presets**: Flexible intro/outro template system with import/export and validation
-- **Persistent Playback Rate**: Remember playback speed settings across sessions
-- **Multi-Audio Track Support**: Auto-select browser-compatible audio tracks for Emby playback with track switching; custom X-Emby-Authorization header support
-- **Video Resolution Filtering**: Auto-infer video stream resolution with resolution-based source filtering
-- **HLS Concurrent Segment Prefetch**: Prefetches the next 2-3 segments alongside the main load for 2-4x faster buffering; 50MB cache cap and failure circuit breaker, ad filtering preserved
-- **Chunked Segment Download**: TS segments over 512KB are split into 4 concurrent Range requests to bypass per-connection speed limits
+- **TopBar**: `君` square logo plus site name, four view buttons (Home / Search / Rank / Mine), a pseudo search box, date, "shuffle" and admin entry
+- **Scroll state**: transparent over the hero before scrolling, solid frosted glass (`.is-solid`) after
+- **Responsive**: horizontal top nav at ≥900px, bottom tab bar with SVG icons on small screens
+- **SiteFooter**: copyright line plus TV edition and download links
 
-### 🔔 Content Tracking System
+### 🏠 Home
 
-- **Upcoming Content Reminders**: Complete watchlist and reminder system for upcoming content
-- **Auto Release Notifications**: Automatic push notifications when favorited content is released
-- **Invite Code System**: Registration system with invite codes, history tracking, and management
+- **Hero carousel**: `JwHero` with two slides (movie / series), arrows, dots, fed by the daily and random endpoints
+- **Poster rows**: `JwRow` horizontal scroller with a gold bar in the title and a "more ›" link; `JwPoster` is 2:3 portrait with a first-letter fallback, gold rating badge, two-line title and a "year · region" subtitle
+- **Skeletons**: `.pcard.sk` placeholders match real card dimensions to avoid layout shift
 
-### 🤖 AI Recommendation System
+### 🎬 Play page
 
-- **AI Assistant**: GPT-5/o series models support, streaming → [Documentation](docs/features/AI_FEATURES.md)
-- **Tavily Search Mode**: Search mode without AI API
-- **TMDB Actor Search**: Complete actor search, filtering, and caching
-- **Release Calendar**: Preview and track upcoming content
+- **Shell** `JwPlayPageShell`: wraps the player in the `.modal#play-modal` structure — title bar (name + fullscreen + close), subtitle (year · type · episode progress), body, and a bottom action bar
+- **Action bar**: status line, audio reset, source switch (14 lines shown, expandable), previous/next episode, episode picker, download and quality — all `.chip` pills
+- **Player**: still **ArtPlayer + HLS.js** (upstream implementation); only the frame becomes `.jw-player-host` (16:9, black)
+- **Loading**: `VideoLoadingOverlay` is a dark pill with a brand-blue spinner, distinguishing "switching source" from "loading video"
 
-### 💬 Danmaku Ecosystem
+### 🧩 Other pages
 
-- **Third-party Danmaku API**: Integration with Tencent, iQiyi, Youku, Bilibili
-- **Smart Performance**: Tiered rendering, Web Worker acceleration
-- **Manual Danmaku Matching**: Precise danmaku retrieval
-- **Comprehensive Settings**: Complete danmaku configuration panel
+- **Search / Rank / Mine**: shared `.view-head` and card grids; Mine keeps watch history, watchlist and the service list (request, tip, message board, notice, shorts, download, TV edition, admin)
+- **Live**: `.jw-live-page` header (channel name, direct/proxy toggle, collapse) plus player and side channel list; type and health badges use brand blue and gold tokens
+- **Download / TV edition**: static `.view-download` and `.view-tv` pages built from `.svc-item` rows
+- **Admin and tools**: `admin`, `play-stats`, `emby`, `tvbox`, `source-browser`, `release-calendar`, `crash-logs`, `watch-room`, `oidc-register` keep their original light Tailwind markup and are darkened by a compatibility layer under `.jw-root` covering 1000+ utility classes
 
-### 📊 Performance & Monitoring
+### 🗂️ Code layout
 
-- **Performance Dashboard**: Complete API performance monitoring
-- **Traffic Monitoring**: Real traffic monitoring and domain analysis
-- **Enhanced Watch Statistics**: Records login IP, geolocation (city/region/country), device type, browser and OS per login — visible to admins in the stats dashboard
-- **Kvrocks Persistence**: High-performance caching system
-- **TanStack Query Full Integration**:
-  - Smart data caching and automatic revalidation
-  - Infinite scroll optimization (Douban, ShortDrama pages)
-  - Virtual scrolling for large list performance
-  - Unified API cache strategy (2 hours)
-  - Reduced unnecessary network requests and re-renders
+- New components: `src/components/{TopBar,BottomTabs,SiteFooter,NavigationShell,JwHero,JwRow,JwPoster,JwModals,PageLayout}.tsx`, `src/components/views/*`, `src/components/play/*`
+- New helpers: `src/lib/jw-storage.ts` (history / watchlist in localStorage), `jw-format.ts` (poster proxy, duration), `jw-view.ts` (standalone route detection), `jw-track.ts` (analytics)
+- Archived: seven legacy components under `src/components/_legacy/` are no longer referenced
 
-## 🚀 Quick Start
+## 🚀 Quick start
 
-### Docker Deployment (Recommended)
+### Docker (recommended)
 
 ```bash
-# Clone the project
-git clone https://github.com/SzeMeng76/LunaTV.git
-cd LunaTV
+git clone https://github.com/try-tang/woyaokandianshi.git
+cd woyaokandianshi
 
-# Copy environment variables
 cp .env.example .env
 
-# Edit .env file and configure necessary environment variables
+# edit the env file
 nano .env
 
-# Start services
 docker-compose up -d
 ```
 
-Visit `http://localhost:3000` to use.
+Open `http://localhost:8080`.
 
-### Local Development
+### Local development
 
 ```bash
-# Install dependencies
 pnpm install
-
-# Start development server
 pnpm dev
 ```
 
-**Detailed Deployment Guide**: [View Full Documentation](docs/deployment/DEPLOYMENT.md)
+**Full guide**: [deployment docs](docs/deployment/DEPLOYMENT.md)
 
 ## 📚 Documentation
 
-### Core Documentation
+### Core
 
-- 📖 [Documentation Center](docs/README.md) - Navigation page for all docs
-- 🚀 [Deployment Guide](docs/deployment/DEPLOYMENT.md) - Docker, Vercel deployment
-- ⚙️ [Configuration](docs/deployment/CONFIGURATION.md) - Environment variables and settings
-- 📱 [Mobile Guide](docs/mobile/MOBILE.md) - Mobile APP and AndroidTV usage
+- 📖 [Docs hub](docs/README.md)
+- 🚀 [Deployment](docs/deployment/DEPLOYMENT.md)
+- ⚙️ [Configuration](docs/deployment/CONFIGURATION.md)
+- 📱 [Mobile](docs/mobile/MOBILE.md)
 
-### Feature Documentation
+### Features
 
-- 🤖 [AI Features](docs/features/AI_FEATURES.md)
-- 📥 [Download Features](docs/features/DOWNLOAD_FEATURES.md)
-- 📺 [Virtual Scroll Guide](docs/features/VIRTUAL_SCROLL_GUIDE.md)
-- 🎥 [Watch Room Deployment](docs/deployment/WATCH_ROOM_DEPLOYMENT.md)
+- 🤖 [AI features](docs/features/AI_FEATURES.md)
+- 📥 [Download](docs/features/DOWNLOAD_FEATURES.md)
+- 📺 [Virtual scroll](docs/features/VIRTUAL_SCROLL_GUIDE.md)
+- 🎥 [Watch room](docs/deployment/WATCH_ROOM_DEPLOYMENT.md)
 
-### Integration Guides
+### Integrations
 
-- 🎬 [Emby Integration](docs/integration/EMBY_GUIDE.md)
-- 📺 [TVBox Integration](docs/integration/TVBOX.md)
-- 🔒 [TVBox Security](docs/integration/TVBOX_SECURITY.md)
+- 🎬 [Emby](docs/integration/EMBY_GUIDE.md)
+- 📺 [TVBox](docs/integration/TVBOX.md)
+- 🔒 [TVBox security](docs/integration/TVBOX_SECURITY.md)
 
 ### Authentication
 
-- 🔐 [OIDC Setup](docs/authentication/OIDC_SETUP.md)
-- 💬 [Telegram Auth](docs/authentication/TELEGRAM_AUTH.md)
-- 🌐 [Trusted Network](docs/authentication/TRUSTED_NETWORK.md)
+- 🔐 [OIDC](docs/authentication/OIDC_SETUP.md)
+- 💬 [Telegram](docs/authentication/TELEGRAM_AUTH.md)
+- 🌐 [Trusted network](docs/authentication/TRUSTED_NETWORK.md)
 
-### Advanced Configuration
+### Advanced
 
-- 🔧 [Proxy Config](docs/advanced/PROXY_CONFIG.md)
-- 🚫 [Ad Filter](docs/advanced/CUSTOM_AD_FILTER.md)
-- ⏭️ [Skip Controller](docs/advanced/SKIP_CONTROLLER_GUIDE.md)
+- 🔧 [Proxy](docs/advanced/PROXY_CONFIG.md)
+- 🚫 [Ad filter](docs/advanced/CUSTOM_AD_FILTER.md)
+- ⏭️ [Skip controller](docs/advanced/SKIP_CONTROLLER_GUIDE.md)
 
-## 🔧 Tech Stack
+## 🗺️ Routes
 
-- **Frontend**: Next.js 16.3.6 + React 19.3.0
+| Route | Purpose |
+| --- | --- |
+| `/` | Home: hero carousel and three poster rows |
+| `/search` | Multi-source search (`?q=`) |
+| `/rank` | Rankings |
+| `/mine` | History, watchlist, services |
+| `/play` | Player (`?source=&id=&ep=`) |
+| `/douban` | Douban browsing |
+| `/shortdrama` | Private short dramas |
+| `/download` | Client download notes |
+| `/tv` | TV edition notes |
+| `/live` | IPTV live |
+| `/admin` | Admin console |
+| `/watch-room` | Watch party |
+| `/source-browser` | Source subscriptions |
+| `/tvbox` | TVBox diagnostics |
+| `/emby` | Emby library |
+| `/play-stats` | Playback stats |
+| `/release-calendar` | Release calendar |
+| `/crash-logs` | Crash logs |
+| `/login` `/register` `/oidc-register` | Auth |
+
+## 🔧 Tech stack
+
+- **Framework**: Next.js 16.3.6 + React 19.3.0
 - **Language**: TypeScript 5.8.3
-- **Styling**: TailwindCSS 4.1.18
-- **Video Player**: ArtPlayer 5.4.0 + HLS.js 1.7.3
-- **State Management**: TanStack Query 5.103.1 (fully migrated, optimized data fetching and caching)
-- **Database**: Upstash Redis / Kvrocks / SQLite (three storage backends available)
-- **Deployment**: Docker / Vercel / Render / Tencent EdgeOne
+- **Styling**: TailwindCSS 4.1.18 plus the custom token layer `src/styles/target-ui.css`
+- **Player**: ArtPlayer 5.4.0 + HLS.js 1.7.3
+- **Data**: TanStack Query 5.103.1
+- **Storage**: Upstash Redis / Kvrocks / SQLite
+- **Deploy**: Docker / Vercel / Render / Tencent EdgeOne
+
+## ⚖️ Differences from upstream
+
+| Area | LunaTV Enhanced Edition | This project |
+| --- | --- | --- |
+| Theme | light/dark pair, MUI look | dark only, black page with brand blue via `.jw-root` tokens |
+| Navigation | sidebar plus top bar | 54px top bar, 56px bottom tabs on mobile |
+| Home | hero plus category blocks | hero carousel plus 2:3 poster rows |
+| Play | player plus info panel | `.modal#play-modal` shell with `.chip` action bar |
+| Player | ArtPlayer 5.4.0 | same ArtPlayer (unchanged) |
+| Routing | multi-route | still multi-route (no single-page `#view-*`) |
+| Fullscreen | inside the player | shell exposes `expanded`, `.is-expanded` not wired yet |
 
 ## 📜 Changelog
 
-See [CHANGELOG](CHANGELOG) for all version updates.
+See [CHANGELOG](CHANGELOG) for upstream changes and [README-JW.md](README-JW.md) for this UI rewrite.
 
-## 🔐 Security & Privacy
+## 🔐 Security and privacy
 
-For detailed security configuration and privacy protection, see [Security Documentation](docs/security/SECURITY.md).
+See the [security documentation](docs/security/SECURITY.md).
 
 ## 📄 License
 
 [![CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-This project is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-**This means**:
+- ✅ Share, copy and modify freely
+- ✅ Give appropriate credit and link the license
+- ❌ No commercial use
+- ⚠️ Derivatives must be distributed under the same license
 
-- ✅ You are free to share, copy, and modify this project
-- ✅ You must give appropriate credit and provide a link to the license
-- ❌ You may not use this project for commercial purposes
-- ⚠️ If you remix, transform, or build upon the material, you must distribute your contributions under the same license
+© 2025-2026 WoyaoKanDianshi & Contributors
 
-© 2025-2026 LunaTV Enhanced Edition & Contributors
+UI language inspired by [JunYan Movie](https://carefreestars.dynv6.net/); code based on [LunaTV Enhanced Edition](https://github.com/SzeMeng76/LunaTV) / [MoonTV](https://github.com/MoonTechLab/LunaTV).
 
-Based on [MoonTV](https://github.com/MoonTechLab/LunaTV).
+## 🙏 Credits
 
-## 🙏 Acknowledgments
+### Upstream projects
 
-### Original Projects
+- [LunaTV Enhanced Edition](https://github.com/SzeMeng76/LunaTV) — direct upstream
+- [MoonTV](https://github.com/MoonTechLab/LunaTV) — original project
+- [Selene](https://github.com/MoonTechLab/Selene) / [Selene-TV](https://github.com/MoonTechLab/Selene-TV) — official mobile and Android TV clients
+- [LibreTV](https://github.com/LibreSpark/LibreTV) — inspiration
 
-- [MoonTV](https://github.com/MoonTechLab/LunaTV) — Original project
-- [Selene](https://github.com/MoonTechLab/Selene) — Official mobile APP (iOS / Android phones)
-- [Selene-TV](https://github.com/MoonTechLab/Selene-TV) — Official Android TV client, optimized for remote control devices
-- [LibreTV](https://github.com/LibreSpark/LibreTV) — Inspiration source
+### Dependencies
 
-### Core Dependencies
+- [Next.js](https://nextjs.org/), [ArtPlayer](https://github.com/zhw2590582/ArtPlayer), [HLS.js](https://github.com/video-dev/hls.js), [TanStack Virtual](https://github.com/TanStack/virtual), [Tailwind CSS](https://tailwindcss.com/)
 
-- [Next.js](https://nextjs.org/) — React framework
-- [ArtPlayer](https://github.com/zhw2590582/ArtPlayer) — Powerful web video player
-- [HLS.js](https://github.com/video-dev/hls.js) — HLS streaming support
-- [TanStack Virtual](https://github.com/TanStack/virtual) — Virtual scrolling component
-- [Tailwind CSS](https://tailwindcss.com/) — CSS framework
+### Data sources
 
-### Data Sources & Services
+- [Douban](https://movie.douban.com/), [TMDB](https://www.themoviedb.org/), [Bangumi](https://bangumi.tv/)
 
-- [Douban](https://movie.douban.com/) — Movie information data
-- [TMDB](https://www.themoviedb.org/) — Movie database
-- [Bangumi](https://bangumi.tv/) — Anime information
+### Design references
 
-### Design & Implementation References
+- **[JunYan Movie](https://carefreestars.dynv6.net/)** — source of all colours, layout and interaction language
+- **[MoonTVPlus](https://github.com/mtvpls/MoonTVPlus)** — watch-party sync and mobile optimisations
+- **[DecoTV](https://github.com/Decohererk/DecoTV)** — TVBox security, performance, UI ideas
 
-This project references design ideas and implementations from these excellent open-source projects:
+### Thanks
 
-- **[MoonTVPlus](https://github.com/mtvpls/MoonTVPlus)** — Watch room sync playback, mobile optimization
-- **[DecoTV](https://github.com/Decohererk/DecoTV)** — TVBox security strategy, performance optimization, UI design
-
-Thanks to these projects and their authors for their open-source contributions!
-
-### Special Thanks
-
-- All sites providing free video APIs
-- Open-source community contributors
-- Users who provide feedback
-
----
-
-## 📊 Star History
-
-<a href="https://www.star-history.com/?repos=SzeMeng76%2FLunaTV&type=date&legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=SzeMeng76/LunaTV&type=date&theme=dark&legend=top-left&sealed_token=iij9XuMQwh5rb8SNAKGkKG5rQoIEeYszjWID7ySfhAdCizmcs0StkAebYFZMZOzsSKDK1sYEu3OfbTZO9KQmhzwxg11xBpI8j_clH-lZWfr14521J0-L7Q" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=SzeMeng76/LunaTV&type=date&legend=top-left&sealed_token=iij9XuMQwh5rb8SNAKGkKG5rQoIEeYszjWID7ySfhAdCizmcs0StkAebYFZMZOzsSKDK1sYEu3OfbTZO9KQmhzwxg11xBpI8j_clH-lZWfr14521J0-L7Q" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=SzeMeng76/LunaTV&type=date&legend=top-left&sealed_token=iij9XuMQwh5rb8SNAKGkKG5rQoIEeYszjWID7ySfhAdCizmcs0StkAebYFZMZOzsSKDK1sYEu3OfbTZO9KQmhzwxg11xBpI8j_clH-lZWfr14521J0-L7Q" />
-  </picture>
-</a>
+- Every site offering free media APIs
+- All open-source contributors
+- Everyone who uses and reports issues
 
 ---
 
 <div align="center">
 
-**If this project helps you, please give it a ⭐ Star!**
+**If this project helps you, please leave a ⭐ Star!**
 
-Made with ❤️ by LunaTV Enhanced Edition Team
+Made with ❤️ by WoyaoKanDianshi
 
 </div>

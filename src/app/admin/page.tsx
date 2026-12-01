@@ -8568,7 +8568,6 @@ function AdminPageClient() {
             )}
           </div>
         </div>
-      </div>
 
       {/* 通用弹窗组件 */}
       <AlertModal

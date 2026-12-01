@@ -761,7 +761,6 @@ const PlayStatsPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-              </div>
 
               {/* 用户播放统计 */}
               <div>

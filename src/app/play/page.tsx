@@ -6381,7 +6381,6 @@ function PlayPageClient() {
               />
             </div>
           </div>
-        </div>
 
         {/* 详情展示 — 归入外壳的 aside 区 */}
         <PlayInfoPanel

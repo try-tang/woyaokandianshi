@@ -2733,60 +2733,82 @@ body.player-expanded {
   white-space: nowrap;
 }
 
-/* =============================================================================
-   后台 / 管理类页面兼容层
+/* ==========================================================================
+   后台 / 管理类页面兼容层（v2：全量覆盖浅色 utility）
    -----------------------------------------------------------------------------
-   admin、play-stats、emby、source-browser 这些页面是 LunaTV 原生的 Tailwind
-   浅色写法的（bg-white / text-gray-900 / dark:bg-gray-800 …），逐行改成目标站
-   的深色 token 风险太大，这里用 .jw-root 作用域下的覆盖把浅色压成深色：
-   白底 → --surface，浅灰底 → --surface-2，深灰字 → --txt / --txt-2。
+   admin、play-stats、emby、source-browser、设置面板等原生页面仍是 Tailwind
+   浅色写法（bg-white / text-gray-900 / dark:bg-gray-800 …），这里在 .jw-root
+   作用域下统一压成目标站深色令牌：
+     白/深灰底 → --surface，浅灰 → --surface-2/3，灰字 → --txt/2/3，
+     蓝 → --brand，绿/黄 → --gold，红 → --hot，圆角收敛到 --r-s/m/l。
    ========================================================================== */
-.jw-root .bg-white,
-.jw-root .bg-white\/80,
-.jw-root .bg-white\/90,
-.jw-root .bg-white\/95 {
-  background-color: var(--surface) !important;
-}
-.jw-root .bg-gray-50,
-.jw-root .bg-gray-100,
-.jw-root .bg-gray-200 {
-  background-color: var(--surface-2) !important;
-}
-.jw-root .dark\:bg-gray-800,
-.jw-root .dark\:bg-gray-900,
-.jw-root .dark\:bg-black {
-  background-color: var(--surface) !important;
-}
-.jw-root .dark\:bg-gray-700\/40,
-.jw-root .dark\:bg-gray-700\/60 {
-  background-color: var(--surface-2) !important;
-}
-.jw-root .text-gray-900,
-.jw-root .text-gray-800,
-.jw-root .dark\:text-gray-100,
-.jw-root .dark\:text-gray-200 {
-  color: var(--txt) !important;
-}
-.jw-root .text-gray-700,
-.jw-root .text-gray-600,
-.jw-root .dark\:text-gray-300 {
-  color: var(--txt-2) !important;
-}
-.jw-root .text-gray-500,
-.jw-root .text-gray-400,
-.jw-root .dark\:text-gray-400 {
-  color: var(--txt-3) !important;
-}
-.jw-root .border-gray-200,
-.jw-root .border-gray-300,
-.jw-root .dark\:border-gray-700,
-.jw-root .dark\:border-gray-800 {
-  border-color: var(--line) !important;
-}
-.jw-root .rounded-xl,
-.jw-root .rounded-2xl {
-  border-radius: var(--r-l) !important;
-}
+/* 自动生成的浅色 utility 兼容层 */
+.jw-root .bg-white,.jw-root .bg-white\/80,.jw-root .bg-white\/90,.jw-root .bg-white\/95,
+.jw-root .dark\:bg-white { background-color: var(--surface) !important; }
+.jw-root .bg-gray-50,.jw-root .bg-gray-100 { background-color: var(--surface-2) !important; }
+.jw-root .bg-gray-200,.jw-root .bg-gray-300 { background-color: var(--surface-3) !important; }
+.jw-root .bg-gray-700,.jw-root .bg-gray-800,.jw-root .bg-gray-900,
+.jw-root .dark\:bg-gray-700,.jw-root .dark\:bg-gray-800,.jw-root .dark\:bg-gray-900,.jw-root .dark\:bg-black
+{ background-color: var(--surface) !important; }
+.jw-root .dark\:bg-gray-600,.jw-root .dark\:bg-gray-700\/40,.jw-root .dark\:bg-gray-700\/60,.jw-root .dark\:bg-gray-700\/70
+{ background-color: var(--surface-2) !important; }
+.jw-root .hover\:bg-gray-100:hover,.jw-root .hover\:bg-gray-200:hover,
+.jw-root .dark\:hover\:bg-gray-700:hover,.jw-root .dark\:hover\:bg-gray-800:hover,
+.jw-root .hover\:bg-gray-700:hover { background-color: var(--surface-2) !important; }
+.jw-root .text-gray-900,.jw-root .text-gray-800,.jw-root .text-gray-200,.jw-root .text-gray-100,.jw-root .text-black,
+.jw-root .dark\:text-gray-100,.jw-root .dark\:text-gray-200,.jw-root .dark\:text-white
+{ color: var(--txt) !important; }
+.jw-root .text-gray-700,.jw-root .text-gray-600,.jw-root .text-gray-300,
+.jw-root .dark\:text-gray-300 { color: var(--txt-2) !important; }
+.jw-root .text-gray-500,.jw-root .text-gray-400,
+.jw-root .dark\:text-gray-400,.jw-root .dark\:text-gray-500 { color: var(--txt-3) !important; }
+.jw-root .border-gray-100,.jw-root .border-gray-200,.jw-root .border-gray-300,.jw-root .border-white,
+.jw-root .border-gray-600,.jw-root .border-gray-700,.jw-root .border-gray-800,
+.jw-root .dark\:border-gray-600,.jw-root .dark\:border-gray-700,.jw-root .dark\:border-gray-800,.jw-root .dark\:border-white\/10
+{ border-color: var(--line) !important; }
+.jw-root .border-gray-400,.jw-root .border-gray-500 { border-color: var(--line-2) !important; }
+.jw-root .divide-gray-200>*+*,.jw-root .divide-gray-700>*+* { border-color: var(--line) !important; }
+.jw-root .text-blue-600,.jw-root .text-blue-500,.jw-root .text-blue-400,.jw-root .text-blue-300,.jw-root .text-blue-700,
+.jw-root .dark\:text-blue-400,.jw-root .dark\:text-blue-300,.jw-root .dark\:text-blue-500
+{ color: var(--brand) !important; }
+.jw-root .bg-blue-600,.jw-root .bg-blue-500,.jw-root .bg-blue-700,
+.jw-root .dark\:bg-blue-600,.jw-root .dark\:bg-blue-500
+{ background-color: var(--brand) !important; color: #fff !important; }
+.jw-root .bg-blue-50,.jw-root .bg-blue-100,.jw-root .bg-blue-900\/20,.jw-root .bg-blue-900\/30,
+.jw-root .dark\:bg-blue-900,.jw-root .dark\:bg-blue-900\/30,.jw-root .dark\:bg-blue-900\/20
+{ background-color: var(--brand-soft) !important; }
+.jw-root .border-blue-200,.jw-root .border-blue-300,.jw-root .border-blue-500,.jw-root .border-blue-600,
+.jw-root .dark\:border-blue-800,.jw-root .dark\:border-blue-700 { border-color: rgba(0,166,255,.38) !important; }
+.jw-root .ring-blue-500,.jw-root .ring-blue-400,.jw-root .focus\:ring-blue-500:focus { --tw-ring-color: var(--brand) !important; }
+.jw-root .text-red-600,.jw-root .text-red-500,.jw-root .text-red-400,
+.jw-root .dark\:text-red-400 { color: var(--hot) !important; }
+.jw-root .bg-red-50,.jw-root .bg-red-100,.jw-root .bg-red-900\/20,.jw-root .bg-red-900\/30,
+.jw-root .dark\:bg-red-900,.jw-root .dark\:bg-red-900\/20,.jw-root .dark\:bg-red-900\/30
+{ background-color: rgba(255,90,95,.14) !important; }
+.jw-root .border-red-200,.jw-root .border-red-300,.jw-root .border-red-500,.jw-root .dark\:border-red-800
+{ border-color: rgba(255,90,95,.36) !important; }
+.jw-root .bg-red-600,.jw-root .bg-red-500 { background-color: var(--hot) !important; color: #fff !important; }
+.jw-root .text-green-600,.jw-root .text-green-500,.jw-root .text-green-400,.jw-root .text-emerald-600,.jw-root .text-emerald-500,.jw-root .text-emerald-400,
+.jw-root .dark\:text-green-400,.jw-root .dark\:text-emerald-400 { color: var(--gold) !important; }
+.jw-root .bg-green-50,.jw-root .bg-green-100,.jw-root .bg-green-900\/20,.jw-root .bg-emerald-50,.jw-root .bg-emerald-100,.jw-root .bg-emerald-900\/20,.jw-root .bg-emerald-900\/30,
+.jw-root .dark\:bg-green-900,.jw-root .dark\:bg-green-900\/20,.jw-root .dark\:bg-emerald-900,.jw-root .dark\:bg-emerald-900\/20,.jw-root .dark\:bg-emerald-900\/30
+{ background-color: rgba(255,196,77,.14) !important; }
+.jw-root .bg-green-600,.jw-root .bg-green-500,.jw-root .bg-emerald-600,.jw-root .bg-emerald-500
+{ background-color: var(--gold) !important; color: #08080a !important; }
+.jw-root .border-green-200,.jw-root .border-green-300,.jw-root .border-emerald-200,.jw-root .dark\:border-emerald-800 { border-color: rgba(255,196,77,.36) !important; }
+.jw-root .text-yellow-600,.jw-root .text-yellow-500,.jw-root .text-yellow-400,.jw-root .text-amber-500,
+.jw-root .dark\:text-yellow-400 { color: var(--gold) !important; }
+.jw-root .bg-yellow-50,.jw-root .bg-yellow-100,.jw-root .bg-amber-50,.jw-root .dark\:bg-yellow-900,.jw-root .dark\:bg-amber-900\/20
+{ background-color: rgba(255,196,77,.14) !important; }
+.jw-root .text-purple-600,.jw-root .text-purple-400,.jw-root .text-indigo-600,.jw-root .text-indigo-400,.jw-root .text-cyan-600,.jw-root .text-cyan-400,.jw-root .text-teal-600,.jw-root .text-teal-400,.jw-root .text-pink-600,.jw-root .text-pink-400,.jw-root .text-orange-600,.jw-root .text-orange-400,.jw-root .text-violet-600,.jw-root .text-violet-400,
+.jw-root .dark\:text-purple-400,.jw-root .dark\:text-indigo-400,.jw-root .dark\:text-cyan-400,.jw-root .dark\:text-teal-400,.jw-root .dark\:text-pink-400,.jw-root .dark\:text-orange-400
+{ color: var(--brand) !important; }
+.jw-root .bg-purple-50,.jw-root .bg-indigo-50,.jw-root .bg-cyan-50,.jw-root .bg-teal-50,.jw-root .bg-pink-50,.jw-root .bg-orange-50,.jw-root .bg-violet-50,.jw-root .bg-purple-100,.jw-root .bg-indigo-100,
+.jw-root .dark\:bg-purple-900,.jw-root .dark\:bg-indigo-900,.jw-root .dark\:bg-cyan-900,.jw-root .dark\:bg-teal-900,.jw-root .dark\:bg-pink-900,.jw-root .dark\:bg-orange-900,.jw-root .dark\:bg-purple-900\/20,.jw-root .dark\:bg-indigo-900\/20
+{ background-color: var(--brand-soft) !important; }
+.jw-root .rounded-sm { border-radius: var(--r-s) !important; }
+.jw-root .rounded-md,.jw-root .rounded-lg,.jw-root .rounded { border-radius: var(--r-m) !important; }
+.jw-root .rounded-xl,.jw-root .rounded-2xl,.jw-root .rounded-3xl { border-radius: var(--r-l) !important; }
 
 /* 加载小转圈（换源蒙层用） */
 @keyframes jwSpin {
