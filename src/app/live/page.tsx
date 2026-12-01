@@ -2578,6 +2578,7 @@ function LivePageClient() {
                 )}
             </div>
             </div>
+            </div>
 
             {/* 频道列表 */}
             <div

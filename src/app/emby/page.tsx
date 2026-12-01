@@ -471,7 +471,7 @@ export default function PrivateLibraryPage() {
                     onChange={toggleVirtualization}
                   />
                   <div className='w-11 h-6 bg-[var(--surface-2)]   rounded-full peer-checked:bg-[var(--brand)] transition-all duration-300     '></div>
-                  <div className='absolute top-0.5 left-0.5 w-5 h-5 bg-[var(--surface)] rounded-full transition-all duration-300 peer-checked:translate-x-5  peer-checked:shadow-blue-300  peer-checked:scale-105'>
+                  <div className='absolute top-0.5 left-0.5 w-5 h-5 bg-[var(--surface)] rounded-full transition-all duration-300 peer-checked:translate-x-5  peer-checked:shadow-blue-300  peer-checked:scale-105' />
                   <div className='absolute top-1.5 left-1.5 w-3 h-3 flex items-center justify-center pointer-events-none transition-all duration-300 peer-checked:translate-x-5'>
                     <span className='text-[10px] peer-checked:text-[var(--bg)] text-[var(--txt-3)]'>
                       {useVirtualization ? '✨' : '○'}

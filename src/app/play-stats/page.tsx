@@ -1556,6 +1556,7 @@ const PlayStatsPage: React.FC = () => {
             </>
           )}
         </div>
+              </div>
         <button
           onClick={scrollToTop}
           style={{ background: 'linear-gradient(135deg,#29c8ff,#0060ff)', color: '#fff', boxShadow: '0 8px 24px rgba(0,96,255,.35)' }}
