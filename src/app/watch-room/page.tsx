@@ -461,7 +461,6 @@ export default function WatchRoomPage() {
                 </button>
               </div>
             </div>
-            </div>
             ) : (
             <form onSubmit={handleCreateRoom} className="space-y-4">
             {/* 显示当前用户 */}
@@ -564,7 +563,7 @@ export default function WatchRoomPage() {
             {createLoading ? '创建中...' : '创建房间'}
             </button>
             </form>
-                )}
+              )}
           </div>
 
           {/* 使用说明 - 仅在未在房间内时显示 */}
@@ -987,6 +986,7 @@ export default function WatchRoomPage() {
         </div>
           </div>
         </div>
+      </div>
       </PageLayout>
     );
 }

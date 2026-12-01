@@ -482,7 +482,6 @@ export default function PrivateLibraryPage() {
             </div>
           </div>
         </div>
-        </div>
 
         {/* 错误提示 */}
         {errorMessage && (

@@ -1445,7 +1445,6 @@ const PlayStatsPage: React.FC = () => {
                         ))}
                     </div>
                   </div>
-                </div>
               )}
 
 

@@ -3477,7 +3477,6 @@ function LivePageClient() {
             </div>
           </div>
         </div>
-        </div>
       </div>
       )}
     </PageLayout>
