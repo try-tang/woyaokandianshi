@@ -2607,25 +2607,26 @@ function LivePageClient() {
                   {activeTab === 'channels' && (
                     <>
                       {/* 搜索框 */}
-                      <div className='relative'>
-                        <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-[var(--txt-3)]' />
-                        <input
-                          type='text'
-                          placeholder='搜索频道...'
-                          value={searchQuery}
-                          onChange={(e) => handleSearchChange(e.target.value)}
-                          className='w-full pl-10 pr-8 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-sm focus:ring-2 focus:ring-[var(--brand)] focus:border-transparent'
-                        />
-                        {searchQuery && (
-                          <button
-                            onClick={() => handleSearchChange('')}
-                            className='absolute right-3 top-1/2 transform -translate-y-1/2 text-[var(--txt-3)] hover:text-[var(--txt-2)] '
-                          >
-                            <X className='w-4 h-4' />
-                          </button>
-                        )}
+                      <div className='mb-4 shrink-0'>
+                        <div className='relative'>
+                          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-[var(--txt-3)]' />
+                          <input
+                            type='text'
+                            placeholder='搜索频道...'
+                            value={searchQuery}
+                            onChange={(e) => handleSearchChange(e.target.value)}
+                            className='w-full pl-10 pr-8 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-sm focus:ring-2 focus:ring-[var(--brand)] focus:border-transparent'
+                          />
+                          {searchQuery && (
+                            <button
+                              onClick={() => handleSearchChange('')}
+                              className='absolute right-3 top-1/2 transform -translate-y-1/2 text-[var(--txt-3)] hover:text-[var(--txt-2)] '
+                            >
+                              <X className='w-4 h-4' />
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
 
                     {!searchQuery.trim() ? (
                       // 原有的分组显示模式

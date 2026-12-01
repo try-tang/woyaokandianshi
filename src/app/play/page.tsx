@@ -6221,6 +6221,16 @@ function PlayPageClient() {
             isLoading={isVideoLoading}
             loadingMessage={loadingMessage}
           >
+            <div className='play-body'>
+              <div className='play-head'>
+                <h1 className='play-title'>{videoTitle || '影片标题'}</h1>
+                {totalEpisodes > 1 && (
+                  <span className='play-ep'>
+                    {detail?.episodes_titles?.[currentEpisodeIndex] || `第 ${currentEpisodeIndex + 1} 集`}
+                    {' / 共 '}{totalEpisodes}{' 集'}
+                  </span>
+                )}
+              </div>
               {/* 折叠控制 */}
               <div className='flex justify-end items-center gap-2 sm:gap-3'>
                 <NetDiskButton
@@ -6421,6 +6431,7 @@ function PlayPageClient() {
         />
 
         </div>
+            </div>
       {/* 返回顶部悬浮按钮 - 使用独立组件优化性能 */}
       <BackToTopButton show={showBackToTop} onClick={scrollToTop} />
 

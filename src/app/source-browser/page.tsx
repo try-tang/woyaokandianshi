@@ -1199,6 +1199,8 @@ export default function SourceBrowserPage() {
                                   </div>
                                 )}
                               </div>
+                                </div>
+                              );
                           })()}
 
                         {/* Bangumi */}
