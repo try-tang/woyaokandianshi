@@ -13,6 +13,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import type { JSX } from 'react';
 
 import { JW_TABS, viewOfPath } from '@/lib/jw-view';
 

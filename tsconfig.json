@@ -43,7 +43,10 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "_legacy",
+    "_tool",
+    "_rework_bak"
   ],
   "moduleResolution": [
     "node_modules",

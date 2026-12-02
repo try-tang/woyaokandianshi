@@ -45,7 +45,6 @@ import LoadingScreen from '@/components/play/LoadingScreen';
 import NetDiskButton from '@/components/play/NetDiskButton';
 import OwnerChangeDialog from '@/components/play/OwnerChangeDialog';
 import PlayErrorDisplay from '@/components/play/PlayErrorDisplay';
-import JwPlayShell from '@/components/play/JwPlayShell';
 import PlayInfoPanel from '@/components/play/PlayInfoPanel';
 import { SeekButtonsSettingsPanel } from '@/components/play/SeekButtonsSettingsPanel';
 import SourceSwitchDialog from '@/components/play/SourceSwitchDialog';
@@ -6220,6 +6219,7 @@ function PlayPageClient() {
             onClose={() => router.back()}
             isLoading={isVideoLoading}
             loadingMessage={loadingMessage}
+            artRef={artRef}
           >
             <div className='play-body'>
               <div className='play-head'>

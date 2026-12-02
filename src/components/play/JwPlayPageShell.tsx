@@ -20,6 +20,8 @@ import type { ReactNode, RefObject } from 'react';
 
 import type { SearchResult } from '@/lib/types';
 
+const LINE_HEAD = 14;
+
 export interface JwPlayLine {
   name: string;
   episodes?: number;
