@@ -3159,7 +3159,6 @@ function LivePageClient() {
         )}
           </div>
       </div>
-      </div>
 
       {/* 分类选择器模态弹窗 - 自适应桌面/移动端 */}
       {isGroupSelectorOpen && (
@@ -3478,7 +3477,6 @@ function LivePageClient() {
             </div>
           </div>
         </div>
-      </div>
       )}
     </PageLayout>
   );

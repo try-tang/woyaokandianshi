@@ -1445,6 +1445,7 @@ const PlayStatsPage: React.FC = () => {
                         ))}
                     </div>
                   </div>
+                </div>
               )}
 
 
@@ -1556,7 +1557,6 @@ const PlayStatsPage: React.FC = () => {
             </>
           )}
         </div>
-              </div>
         <button
           onClick={scrollToTop}
           style={{ background: 'linear-gradient(135deg,#29c8ff,#0060ff)', color: '#fff', boxShadow: '0 8px 24px rgba(0,96,255,.35)' }}
@@ -2133,6 +2133,7 @@ const PlayStatsPage: React.FC = () => {
           <ChevronUp className='w-6 h-6 transition-transform group-hover:scale-110' />
         </button>
 
+        </div>
       </PageLayout>
     );
   }

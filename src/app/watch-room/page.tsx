@@ -613,6 +613,7 @@ export default function WatchRoomPage() {
                     <p style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--txt)' }}>{members.length} 人</p>
                   </div>
                 </div>
+                </div>
 
                 {/* 正在观看的影片 */}
                 {currentRoom.currentState && currentRoom.currentState.type === 'play' && (
@@ -725,6 +726,7 @@ export default function WatchRoomPage() {
                     </div>
                     ))}
                   </div>
+                </div>
 
                   {/* 提示信息 */}
                   <div style={{ background:'var(--brand-soft)', border:'1px solid rgba(0,166,255,.3)', borderRadius:'var(--r-m)', padding:'12px 14px'}}>
@@ -794,7 +796,6 @@ export default function WatchRoomPage() {
                 </button>
                 </form>
                 )}
-              </div>
             </div>
 
             {/* 使用说明 - 仅在未在房间内时显示 */}
@@ -806,7 +807,6 @@ export default function WatchRoomPage() {
             </div>
             )}
           </div>
-        </div>
         )}
 
         {/* 房间列表 */}
@@ -953,6 +953,7 @@ export default function WatchRoomPage() {
                     </span>
                   </div>
                 </div>
+                </div>
                 );
                 })()}
 
@@ -980,14 +981,12 @@ export default function WatchRoomPage() {
                 </div>
               </div>
               ))}
+                </div>
               )}
             </div>
-          </div>
           )}
         </div>
           </div>
-        </div>
-      </div>
       </PageLayout>
     );
 }
