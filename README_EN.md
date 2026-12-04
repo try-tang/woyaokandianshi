@@ -85,30 +85,127 @@ This project is for learning and research only, not for commercial use. All vide
 
 ## 🚀 Quick start
 
-### Docker (recommended)
+### 🐳 Docker Compose (recommended)
+
+A prebuilt multi-arch image is published on GitHub Container Registry — no local build needed.
+
+**1. Create the directory and fetch the compose file**
+
+```bash
+mkdir woyaokandianshi && cd woyaokandianshi
+curl -O https://raw.githubusercontent.com/try-tang/woyaokandianshi/main/docker-compose.yml
+curl -o .env https://raw.githubusercontent.com/try-tang/woyaokandianshi/main/.env.example
+```
+
+**2. Set your own credentials** — edit `.env`:
+
+```env
+USERNAME=admin
+PASSWORD=change-me
+```
+
+**3. Start it**
+
+```bash
+docker compose up -d
+docker compose logs -f
+```
+
+Open `http://localhost:8080`. The default host port is **8080**; to change it, edit `"8080:3000"` in the compose file (for example `"9000:3000"`).
+
+**`docker-compose.yml`** (already in the repo root):
+
+```yaml
+services:
+  woyaokandianshi:
+    image: ghcr.io/try-tang/lunatv:latest
+    # To build locally from source, comment out `image` and uncomment:
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    container_name: woyaokandianshi
+    restart: unless-stopped
+    ports:
+      - "8080:3000"          # host:container, container side is fixed at 3000
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      NEXT_PUBLIC_STORAGE_TYPE: ${NEXT_PUBLIC_STORAGE_TYPE:-file}
+    volumes:
+      - ./data:/app/data             # config, sources, user data — survives container deletion
+      - ./video-cache:/app/video-cache  # video cache, safe to wipe
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+```
+
+**Common commands**
+
+```bash
+docker compose ps               # status
+docker compose logs -f          # follow logs
+docker compose restart          # restart
+docker compose down             # stop and remove container (./data stays)
+docker compose pull && docker compose up -d   # upgrade to latest image
+```
+
+**Image reference**
+
+| Item | Value |
+| --- | --- |
+| Image | `ghcr.io/try-tang/lunatv:latest` |
+| Architectures | `linux/amd64`, `linux/arm64` (multi-arch manifest) |
+| Other tags | `dev`, `6.6.5`, `sha-<commit>` |
+| Container port | `3000` |
+| Data dir | `/app/data` |
+| Cache dir | `/app/video-cache` |
+
+Images are built automatically by GitHub Actions ([`.github/workflows/docker-image.yml`](.github/workflows/docker-image.yml)) on every push to `main`.
+
+**If the pull is rejected as unauthorized** (GHCR may default to private):
+
+```bash
+echo $GITHUB_TOKEN | docker login ghcr.io -u YOUR_GITHUB_USER --password-stdin
+```
+
+Or build from source instead: comment out `image:`, uncomment `build:`, then `docker compose up -d --build`.
+
+**Single-command alternative** (no compose file):
+
+```bash
+docker run -d \
+  --name woyaokandianshi \
+  --restart unless-stopped \
+  -p 8080:3000 \
+  -e USERNAME=admin \
+  -e PASSWORD=change-me \
+  -e NEXT_PUBLIC_STORAGE_TYPE=file \
+  -v "$(pwd)/data:/app/data" \
+  -v "$(pwd)/video-cache:/app/video-cache" \
+  ghcr.io/try-tang/lunatv:latest
+```
+
+> ⚠️ Any variable prefixed with `NEXT_PUBLIC_` is inlined at **build time**; changing it requires rebuilding the image (`docker compose up -d --build` on the source-build route). Runtime variables such as `USERNAME`, `PASSWORD` and `SITE_BASE` only need a container recreate (`docker compose up -d`).
+
+### 🧑‍💻 Local development
 
 ```bash
 git clone https://github.com/try-tang/woyaokandianshi.git
 cd woyaokandianshi
-
-cp .env.example .env
-
-# edit the env file
-nano .env
-
-docker-compose up -d
-```
-
-Open `http://localhost:8080`.
-
-### Local development
-
-```bash
 pnpm install
+cp .env.example .env.local
 pnpm dev
 ```
 
-**Full guide**: [deployment docs](docs/deployment/DEPLOYMENT.md)
+Open `http://localhost:8080`. For a production build: `pnpm build && pnpm start`.
+
+**Full deployment guide**: [docs/deployment/DEPLOYMENT.md](docs/deployment/DEPLOYMENT.md)
 
 ## 📚 Documentation
 

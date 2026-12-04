@@ -85,34 +85,127 @@
 
 ## 🚀 快速开始
 
-### Docker 部署（推荐）
+### 🐳 Docker Compose 部署（推荐）
+
+现成镜像已经发布在 GitHub Container Registry，**不用自己构建**，拉下来就能跑。
+
+**第一步：准备目录与 `.env`**
 
 ```bash
-# 克隆项目
+mkdir woyaokandianshi && cd woyaokandianshi
+curl -O https://raw.githubusercontent.com/try-tang/woyaokandianshi/main/docker-compose.yml
+curl -o .env https://raw.githubusercontent.com/try-tang/woyaokandianshi/main/.env.example
+```
+
+**第二步：改密码**
+
+打开 `.env`，把这两行改成你自己的：
+
+```env
+USERNAME=admin
+PASSWORD=请改成你自己的密码
+```
+
+**第三步：启动**
+
+```bash
+docker compose up -d
+docker compose logs -f      # 看启动日志，Ctrl+C 退出查看
+```
+
+浏览器打开 `http://localhost:8080` 即可。默认端口 **8080**，想换成 9000 就把 compose 里 `"8080:3000"` 改成 `"9000:3000"`。
+
+**`docker-compose.yml` 内容如下**（仓库根目录已带此文件，直接改就行）：
+
+```yaml
+services:
+  woyaokandianshi:
+    image: ghcr.io/try-tang/lunatv:latest
+    # 想从源码本地构建，注释上面 image，取消下面两行注释：
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    container_name: woyaokandianshi
+    restart: unless-stopped
+    ports:
+      - "8080:3000"          # 左边宿主机端口可改，右边固定 3000
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      NEXT_PUBLIC_STORAGE_TYPE: ${NEXT_PUBLIC_STORAGE_TYPE:-file}
+    volumes:
+      - ./data:/app/data             # 配置、片源、用户数据，删容器不丢
+      - ./video-cache:/app/video-cache  # 视频缓存，可随时清空
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+```
+
+**常用命令**
+
+```bash
+docker compose ps               # 看状态
+docker compose logs -f          # 跟日志
+docker compose restart          # 重启
+docker compose down             # 停止并删除容器（data 目录不受影响）
+docker compose pull && docker compose up -d   # 升级到最新镜像
+```
+
+**镜像说明**
+
+| 项目 | 值 |
+| --- | --- |
+| 镜像地址 | `ghcr.io/try-tang/lunatv:latest` |
+| 架构 | `linux/amd64`、`linux/arm64`（多架构合并，群晖 / 树莓派 / Apple Silicon 都能拉） |
+| 其他标签 | `dev`、`6.6.5`、`sha-<commit>` |
+| 容器内端口 | `3000` |
+| 数据目录 | `/app/data` |
+| 缓存目录 | `/app/video-cache` |
+
+镜像由 GitHub Actions 自动构建（[`.github/workflows/docker-image.yml`](.github/workflows/docker-image.yml)），每次推 `main` 自动出 `latest`。
+
+**如果拉镜像提示未授权**（GHCR 有时默认私有）：
+
+```bash
+echo $GITHUB_TOKEN | docker login ghcr.io -u 你的GitHub用户名 --password-stdin
+```
+
+或者直接改用源码构建：把 compose 里 `image:` 注释掉、`build:` 两行放开，然后 `docker compose up -d --build`。
+
+**一次性的 `docker run` 写法**（不用 compose 文件）：
+
+```bash
+docker run -d \
+  --name woyaokandianshi \
+  --restart unless-stopped \
+  -p 8080:3000 \
+  -e USERNAME=admin \
+  -e PASSWORD=你的密码 \
+  -e NEXT_PUBLIC_STORAGE_TYPE=file \
+  -v "$(pwd)/data:/app/data" \
+  -v "$(pwd)/video-cache:/app/video-cache" \
+  ghcr.io/try-tang/lunatv:latest
+```
+
+> ⚠️ 环境变量里凡是以 `NEXT_PUBLIC_` 开头的，都在**构建期**写进前端代码，改完必须重新构建镜像（源码构建路线的 `docker compose up -d --build`）。`USERNAME`、`PASSWORD`、`SITE_BASE` 这类是运行期变量，改完 `docker compose up -d` 重建容器就生效。
+
+### 🧑‍💻 本地开发
+
+```bash
 git clone https://github.com/try-tang/woyaokandianshi.git
 cd woyaokandianshi
-
-# 复制环境变量配置
-cp .env.example .env
-
-# 编辑 .env 文件，配置必要的环境变量
-nano .env
-
-# 启动服务
-docker-compose up -d
-```
-
-访问 `http://localhost:8080` 即可使用。
-
-### 本地开发
-
-```bash
-# 安装依赖
 pnpm install
-
-# 启动开发服务器
+cp .env.example .env.local
 pnpm dev
 ```
+
+打开 `http://localhost:8080`。生产构建用 `pnpm build && pnpm start`。
 
 **详细部署指南**：[查看完整部署文档](docs/deployment/DEPLOYMENT.md)
 

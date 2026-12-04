@@ -1,0 +1,41 @@
+# 我要看电视 · 君砚影视风格（LunaTV 改造版）
+# 用法：
+#   docker compose up -d
+#   docker compose logs -f
+#   docker compose down
+#
+# 从源码本地构建时，把 image 那行注释掉、把 build 那两行取消注释即可。
+
+services:
+  woyaokandianshi:
+    image: ghcr.io/try-tang/lunatv:latest
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    container_name: woyaokandianshi
+    restart: unless-stopped
+    ports:
+      # 左边是宿主机端口，想换端口只改左边，例如 9000:3000
+      - "8080:3000"
+    env_file:
+      - .env
+    environment:
+      # 容器内固定监听 3000，不要改
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      # 存储后端：file | redis | upstash | kvrocks
+      NEXT_PUBLIC_STORAGE_TYPE: ${NEXT_PUBLIC_STORAGE_TYPE:-file}
+    volumes:
+      # 配置、片源、用户数据都落在这里，删容器不丢
+      - ./data:/app/data
+      # 视频缓存目录，可随时清空
+      - ./video-cache:/app/video-cache
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
